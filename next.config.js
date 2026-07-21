@@ -1,45 +1,69 @@
 /** @type {import('next').NextConfig} */
+
 const nextConfig = {
   reactStrictMode: true,
+
+  poweredByHeader: false,
+
   images: {
-    domains: ['supabase.co', 'stripe.com', 'avatars.githubusercontent.com'],
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: '**.supabase.co',
+        protocol: "https",
+        hostname: "*.supabase.co",
+      },
+      {
+        protocol: "https",
+        hostname: "avatars.githubusercontent.com",
+      },
+      {
+        protocol: "https",
+        hostname: "stripe.com",
       },
     ],
   },
-  headers: async () => {
+
+  async headers() {
     return [
       {
-        source: '/:path*',
+        source: "/:path*",
         headers: [
           {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
+            key: "X-Content-Type-Options",
+            value: "nosniff",
           },
           {
-            key: 'X-Frame-Options',
-            value: 'DENY',
+            key: "X-Frame-Options",
+            value: "DENY",
           },
           {
-            key: 'X-XSS-Protection',
-            value: '1; mode=block',
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
           },
         ],
       },
-    ]
+    ];
   },
-  redirects: async () => {
+
+  async redirects() {
     return [
       {
-        source: '/dashboard',
-        destination: '/dashboard/overview',
+        source: "/dashboard",
+        destination: "/dashboard/overview",
         permanent: true,
       },
-    ]
+    ];
   },
-}
 
-module.exports = nextConfig
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "recharts",
+    ],
+  },
+};
+
+module.exports = nextConfig;
