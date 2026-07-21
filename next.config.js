@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
   images: {
     domains: ['supabase.co', 'stripe.com', 'avatars.githubusercontent.com'],
     remotePatterns: [
